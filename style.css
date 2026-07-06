@@ -1,0 +1,199 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1a1a1a;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.stage {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.field {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  background: #e9e9e9;
+  overflow: hidden;
+  flex-shrink: 0;
+  cursor: none;
+}
+
+/* Walls */
+.wall {
+  position: absolute;
+  top: 117px;
+  width: 62px;
+  height: 845px;
+  background: #bababa;
+  overflow: hidden;
+}
+
+.wall-left { left: 82px; }
+.wall-right { left: 1775px; }
+
+.stripes {
+  position: absolute;
+  inset: -60px -60px;
+  background: repeating-linear-gradient(
+    -70deg,
+    #9a9a9a 0px,
+    #9a9a9a 56px,
+    transparent 56px,
+    transparent 104px
+  );
+}
+
+/* Paddles */
+.paddle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 360px;
+  height: 68px;
+  background: #000;
+  color: #fff;
+  font-size: 32px;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 3;
+  will-change: transform;
+}
+
+/* Timer */
+.timer {
+  position: absolute;
+  left: 195px;
+  top: 520px;
+  font-size: 32px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.3);
+  z-index: 3;
+}
+
+/* Ball */
+.ball {
+  position: absolute;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: #6eb3f3;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  will-change: transform;
+  visibility: hidden;
+}
+
+/* Confetti */
+.confetti {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Overlays */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  z-index: 10;
+}
+
+.difficulty-select {
+  display: flex;
+  gap: 16px;
+}
+
+.diff-btn {
+  width: 140px;
+  height: 56px;
+  border: 2px solid #000;
+  background: #e9e9e9;
+  color: #000;
+  font-size: 22px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.diff-btn:hover {
+  background: #d8d8d8;
+}
+
+.diff-btn.active {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.result-text {
+  font-size: 150px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.result-text.victory { color: #268b14; }
+.result-text.defeat { color: #8b1414; }
+
+.start-btn {
+  width: 296px;
+  height: 296px;
+  background: #6eb3f3;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 24px;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.start-btn:hover {
+  background: #5fa5e8;
+}
+
+.start-btn:active {
+  transform: scale(0.97);
+}
+
+.play-icon {
+  width: 141px;
+  height: 141px;
+  fill: #000;
+}
+
+.start-btn span {
+  font-size: 32px;
+  font-weight: 500;
+  color: #000;
+}

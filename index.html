@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пинг-понг</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="field">
+      <div class="wall wall-left">
+        <div class="stripes"></div>
+      </div>
+      <div class="wall wall-right">
+        <div class="stripes"></div>
+      </div>
+
+      <div class="timer" id="timer">00:00</div>
+
+      <div class="paddle paddle-enemy" id="paddleEnemy">Enemy</div>
+      <div class="paddle paddle-me" id="paddleMe">Me</div>
+
+      <div class="ball" id="ball"></div>
+
+      <canvas class="confetti" id="confetti"></canvas>
+
+      <!-- Start screen -->
+      <div class="overlay" id="startScreen">
+        <div class="difficulty-select">
+          <button class="diff-btn" data-difficulty="easy">Easy</button>
+          <button class="diff-btn active" data-difficulty="medium">Medium</button>
+          <button class="diff-btn" data-difficulty="hard">Hard</button>
+        </div>
+        <button class="start-btn" id="startBtn">
+          <svg class="play-icon" viewBox="0 0 141 141" xmlns="http://www.w3.org/2000/svg">
+            <path d="M110 66.5c5.3 3 5.3 10.7 0 13.7L40.6 119c-5.3 3-11.9-0.8-11.9-6.8V28.5c0-6 6.6-9.8 11.9-6.8L110 66.5z"/>
+          </svg>
+          <span>Start game</span>
+        </button>
+      </div>
+
+      <!-- Victory screen -->
+      <div class="overlay hidden" id="victoryScreen">
+        <div class="result-text victory">VICTORY!</div>
+        <div class="difficulty-select">
+          <button class="diff-btn" data-difficulty="easy">Easy</button>
+          <button class="diff-btn active" data-difficulty="medium">Medium</button>
+          <button class="diff-btn" data-difficulty="hard">Hard</button>
+        </div>
+        <button class="start-btn" id="victoryBtn">
+          <svg class="play-icon" viewBox="0 0 141 141" xmlns="http://www.w3.org/2000/svg">
+            <path d="M110 66.5c5.3 3 5.3 10.7 0 13.7L40.6 119c-5.3 3-11.9-0.8-11.9-6.8V28.5c0-6 6.6-9.8 11.9-6.8L110 66.5z"/>
+          </svg>
+          <span>Start game</span>
+        </button>
+      </div>
+
+      <!-- Defeat screen -->
+      <div class="overlay hidden" id="defeatScreen">
+        <div class="result-text defeat">DEFEAT(</div>
+        <div class="difficulty-select">
+          <button class="diff-btn" data-difficulty="easy">Easy</button>
+          <button class="diff-btn active" data-difficulty="medium">Medium</button>
+          <button class="diff-btn" data-difficulty="hard">Hard</button>
+        </div>
+        <button class="start-btn" id="defeatBtn">
+          <svg class="play-icon" viewBox="0 0 141 141" xmlns="http://www.w3.org/2000/svg">
+            <path d="M110 66.5c5.3 3 5.3 10.7 0 13.7L40.6 119c-5.3 3-11.9-0.8-11.9-6.8V28.5c0-6 6.6-9.8 11.9-6.8L110 66.5z"/>
+          </svg>
+          <span>Start game</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+<script src="game.js"></script>
+</body>
+</html>
